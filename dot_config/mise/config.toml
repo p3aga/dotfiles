@@ -1,6 +1,5 @@
 [tools]
 atuin = "latest"
-herdr = "latest"
 lazygit = "latest"
 pnpm = "latest"
 prek = "latest"

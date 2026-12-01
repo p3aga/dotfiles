@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Hash de referência para disparar o script quando o arquivo mudar:
+# dot_tmux.conf: {{ include "dot_tmux.conf" | sha256sum }}
+
+PLUGINS_DIR="{{ .chezmoi.homeDir }}/.tmux/plugins"
+
+# Install TPM & plugins
+TPM_DIR="$PLUGINS_DIR/tpm"
+
+if [ ! -d "$TPM_DIR" ]; then
+  git clone https://github.com/tmux-plugins/tpm.git "$TPM_DIR"
+fi
+
+"$TPM_DIR/bin/install_plugins"
+
+# Install cattpuccin theme
+CATTPUCCIN_DIR="$PLUGINS_DIR/catppuccin/tmux"
+CATTPUCCIN_VERSION="v2.3.2"
+
+if [ ! -d "$CATTPUCCIN_DIR" ]; then
+  git clone -b $CATTPUCCIN_VERSION https://github.com/catppuccin/tmux.git $CATTPUCCIN_DIR
+fi
