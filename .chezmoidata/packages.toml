@@ -78,10 +78,10 @@ install = [
   "com.ranfdev.DistroShelf",
   "com.spotify.Client",
   "com.usebruno.Bruno",
+  "io.anytype.anytype",
   "io.dbeaver.DBeaverCommunity",
   "io.ente.auth",
   "io.gitlab.adhami3310.Impression",
-  "md.obsidian.Obsidian",
   "net.donnybeelo.Convey",
   "org.gimp.GIMP",
   "org.localsend.localsend_app",
@@ -92,5 +92,6 @@ install = [
 ]
 
 remove = [
-  "org.mozilla.thunderbird_esr",
+  "md.obsidian.Obsidian",
+  "org.mozilla.thunderbird_esr"
 ]

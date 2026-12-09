@@ -1,3 +1,5 @@
 .notes
 .config/wezterm
 .config/herdr
+.config/autostart/remmina-applet.desktop
+.var/app/md.obsidian.Obsidian
