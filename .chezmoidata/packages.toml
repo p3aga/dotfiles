@@ -71,6 +71,7 @@ remove = [
 [flatpak]
 install = [
   "com.anydesk.Anydesk",
+  "com.bilingify.readest",
   "com.bitwarden.desktop",
   "com.calibre_ebook.calibre",
   "com.discordapp.Discord",
