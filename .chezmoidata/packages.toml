@@ -94,5 +94,6 @@ install = [
 ]
 
 remove = [
-  "org.mozilla.thunderbird_esr",
+  "io.anytype.anytype",
+  "org.mozilla.thunderbird_esr"
 ]

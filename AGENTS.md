@@ -56,7 +56,7 @@ Guia de referência para agentes e contribuidores deste repositório de dotfiles
 │   ├── 70-aliases.zsh                # Carregador de ~/.zshrc.d/aliases/*.zsh
 │   ├── 80-functions.zsh              # Funções auxiliares (ex.: venv)
 │   ├── aliases/                      # bw.zsh, cd.zsh, dev.zsh, eza.zsh
-│   └── completions/                  # _atuin.zsh, _herdr.zsh, _trivy.zsh, _uv.zsh
+│   └── completions/                  # _atuin.zsh, _trivy.zsh, _uv.zsh
 ├── dot_p10k.zsh                      # Configuração do tema Powerlevel10k
 ├── dot_tmux.conf                     # Configuração do tmux + TPM + Catppuccin
 ├── gnome/                            # Arquivos dconf copiados para /etc/dconf/db/ (ignorado em $HOME)
@@ -127,7 +127,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 ### Aplicativos Flatpak (`.chezmoidata/packages.toml`)
 
 - **Instalados via Flathub:** `com.anydesk.Anydesk`, `com.bitwarden.desktop`, `com.discordapp.Discord`, `com.github.tchx84.Flatseal`, `com.mattjakeman.ExtensionManager`, `com.ranfdev.DistroShelf`, `com.spotify.Client`, `com.usebruno.Bruno`, `io.dbeaver.DBeaverCommunity`, `io.ente.auth`, `io.gitlab.adhami3310.Impression`, `md.obsidian.Obsidian`, `net.donnybeelo.Convey`, `org.gimp.GIMP`, `org.localsend.localsend_app`, `org.onlyoffice.desktopeditors`, `org.qbittorrent.qBittorrent`, `org.remmina.Remmina`, `org.videolan.VLC`.
-- **Removidos (`flatpak.remove`):** `org.mozilla.thunderbird_esr`.
+- **Removidos (`flatpak.remove`):** `io.anytype.anytype`, `org.mozilla.thunderbird_esr`.
 
 ### Plugins, Extensões e Repositórios Externos
 
