@@ -42,6 +42,8 @@ Guia de referência para agentes e contribuidores deste repositório de dotfiles
 ├── dot_gemini/                       # Mapeado para ~/.gemini/
 │   ├── config/symlink_skills         # Symlink para /home/henrick/.gemini/skills
 │   └── skills/                       # Skills customizadas (git-commit, multi-stage-dockerfile)
+├── dot_var/                          # Configurações de apps Flatpak (~/.var/)
+│   └── app/md.obsidian.Obsidian/config/git/config.tmpl
 ├── dot_zshrc                         # ~/.zshrc (carregador modular de ~/.zshrc.d/)
 ├── dot_zshrc.d/                      # Módulos do Zsh carregados em ordem lexical
 │   ├── 00-env.zsh                    # Variáveis de ambiente, PATH, Bitwarden SSH agent, p10k instant prompt
@@ -54,7 +56,7 @@ Guia de referência para agentes e contribuidores deste repositório de dotfiles
 │   ├── 70-aliases.zsh                # Carregador de ~/.zshrc.d/aliases/*.zsh
 │   ├── 80-functions.zsh              # Funções auxiliares (ex.: venv)
 │   ├── aliases/                      # bw.zsh, cd.zsh, dev.zsh, eza.zsh
-│   └── completions/                  # _atuin.zsh, _trivy.zsh, _uv.zsh
+│   └── completions/                  # _atuin.zsh, _herdr.zsh, _trivy.zsh, _uv.zsh
 ├── dot_p10k.zsh                      # Configuração do tema Powerlevel10k
 ├── dot_tmux.conf                     # Configuração do tmux + TPM + Catppuccin
 ├── gnome/                            # Arquivos dconf copiados para /etc/dconf/db/ (ignorado em $HOME)
@@ -78,7 +80,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 | Script | Tipo / Momento | Função |
 | :--- | :--- | :--- |
 | `run_once_before_10-rpmfusion-multimedia.sh.tmpl` | `once` / `before` | Remove repos Nvidia/Steam não usados, habilita RPM Fusion (free/nonfree), instala grupo `multimedia` e faz swap `ffmpeg-free` -> `ffmpeg`. |
-| `run_onchange_before_10-setup-folder-icons.sh.tmpl` | `onchange` / `before` | Instala `papirus-folders`, aplica cor `adwaita` no tema Papirus e define ícones em `~/Projetos`. |
+| `run_onchange_before_10-setup-folder-icons.sh.tmpl` | `onchange` / `before` | Instala `papirus-folders`, aplica cor `adwaita` no tema Papirus e define ícones em `~/Projetos` e `~/Obsidian`. |
 | `run_onchange_after_10-create-users.sh.tmpl` | `onchange` / `after` | Cria/atualiza usuários, shells e grupos declarados em `.chezmoidata/user.toml` (respeitando filtro opcional `host`). |
 | `run_onchange_after_20-install-packages.sh.tmpl` | `onchange` / `after` | Gerencia COPRs (`enable`/`remove`), pacotes DNF (`remove`/`install`) e Flatpaks (`remove`/`install`) de `.chezmoidata/packages.toml`. |
 | `run_onchange_after_30-configure-services.sh.tmpl` | `onchange` / `after` | Inicia/habilita e para/desabilita unidades `systemd` do sistema e `--user` definidas em `.chezmoidata/services.toml`. |
@@ -124,8 +126,8 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 
 ### Aplicativos Flatpak (`.chezmoidata/packages.toml`)
 
-- **Instalados via Flathub:** `com.anydesk.Anydesk`, `com.bitwarden.desktop`, `com.discordapp.Discord`, `com.github.tchx84.Flatseal`, `com.mattjakeman.ExtensionManager`, `com.ranfdev.DistroShelf`, `com.spotify.Client`, `com.usebruno.Bruno`, `io.anytype.anytype`, `io.dbeaver.DBeaverCommunity`, `io.ente.auth`, `io.gitlab.adhami3310.Impression`, `net.donnybeelo.Convey`, `org.gimp.GIMP`, `org.localsend.localsend_app`, `org.onlyoffice.desktopeditors`, `org.qbittorrent.qBittorrent`, `org.remmina.Remmina`, `org.videolan.VLC`.
-- **Removidos (`flatpak.remove`):** `org.mozilla.thunderbird_esr`, `md.obsidian.Obsidian`.
+- **Instalados via Flathub:** `com.anydesk.Anydesk`, `com.bitwarden.desktop`, `com.discordapp.Discord`, `com.github.tchx84.Flatseal`, `com.mattjakeman.ExtensionManager`, `com.ranfdev.DistroShelf`, `com.spotify.Client`, `com.usebruno.Bruno`, `io.dbeaver.DBeaverCommunity`, `io.ente.auth`, `io.gitlab.adhami3310.Impression`, `md.obsidian.Obsidian`, `net.donnybeelo.Convey`, `org.gimp.GIMP`, `org.localsend.localsend_app`, `org.onlyoffice.desktopeditors`, `org.qbittorrent.qBittorrent`, `org.remmina.Remmina`, `org.videolan.VLC`.
+- **Removidos (`flatpak.remove`):** `org.mozilla.thunderbird_esr`.
 
 ### Plugins, Extensões e Repositórios Externos
 
@@ -133,6 +135,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 - **Tmux (`dot_tmux.conf` + script):** `tmux-plugins/tpm`, `tmux-plugins/tmux-sensible`, `christoomey/vim-tmux-navigator`, `catppuccin/tmux` (`v2.3.2`).
 - **Repositórios externos (`.chezmoiexternal.toml`):**
   - `https://github.com/p3aga/nvim-config.git` -> `~/.config/nvim`
+  - `https://github.com/p3aga/notes.git` -> `~/Obsidian/notes`
 - **Instalados diretamente por scripts:** `AlphabeticalAppGrid@stuarthayhurst` (`v46.0-1`), `papirus-folders`, JetBrains Mono Nerd Font (`v3.5.1`), `antigravity-cli` (`agy`), Antigravity (`2.13.0-6362815968182272`), `herdr-app`/`herdr-core`.
 
 ### Serviços `systemd` (`.chezmoidata/services.toml`)
