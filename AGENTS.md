@@ -42,8 +42,6 @@ Guia de referência para agentes e contribuidores deste repositório de dotfiles
 ├── dot_gemini/                       # Mapeado para ~/.gemini/
 │   ├── config/symlink_skills         # Symlink para /home/henrick/.gemini/skills
 │   └── skills/                       # Skills customizadas (git-commit, multi-stage-dockerfile)
-├── dot_var/                          # Configurações de apps Flatpak (~/.var/)
-│   └── app/md.obsidian.Obsidian/config/git/config.tmpl
 ├── dot_zshrc                         # ~/.zshrc (carregador modular de ~/.zshrc.d/)
 ├── dot_zshrc.d/                      # Módulos do Zsh carregados em ordem lexical
 │   ├── 00-env.zsh                    # Variáveis de ambiente, PATH, Bitwarden SSH agent, p10k instant prompt
@@ -62,6 +60,8 @@ Guia de referência para agentes e contribuidores deste repositório de dotfiles
 ├── gnome/                            # Arquivos dconf copiados para /etc/dconf/db/ (ignorado em $HOME)
 │   ├── 98-custom-extensions.conf
 │   └── 99-custom-settings.conf
+├── private_dot_ssh/                  # Mapeado para ~/.ssh/ (permissões restritas)
+│   └── config                        # Configuração SSH (SetEnv TERM=xterm-256color)
 ├── .chezmoi.toml.tmpl                # Template de configuração local do chezmoi
 ├── .chezmoiexternal.toml             # Repositórios Git externos gerenciados pelo chezmoi
 ├── .chezmoiignore                    # Arquivos/pastas do repo não aplicados em $HOME
@@ -92,8 +92,8 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 | `run_once_after_30-configure-bitwarden-biometrics.sh.tmpl` | `once` / `after` | Instala política Polkit do Bitwarden e ajusta contexto SELinux. |
 | `run_once_after_31-configure-ente-biometrics.sh.tmpl` | `once` / `after` | Instala política Polkit do Ente Auth com verificação SHA-256, suporte a sistemas imutáveis e `restorecon`. |
 | `run_once_after_40-install-antigravity-cli.sh.tmpl` | `once` / `after` | Instala `antigravity-cli` (`agy`) se ainda não estiver presente. |
-| `run_once_after_41-install-antigravity.sh.tmpl` | `once` / `after` | Instala Antigravity IDE (`2.42.0-6194469217894400`) em `/opt/Antigravity`, cria `.desktop`, ícone e symlink em `/usr/local/bin/antigravity`. |
-| `run_once_after_42-install-herdr-app.tmpl` | `once` / `after` | Instala Herdr (`herdr-app`, `herdr-core`, `hc`) com validação SHA-256 em `/opt/Herdr` e `/usr/local/bin`. |
+| `run_once_after_41-install-antigravity.sh.tmpl` | `once` / `after` | Instala Antigravity IDE (`2.42.0-6194469217894400`) em `/opt/Antigravity`, cria `.desktop`, ícone e symlink em `/usr/local/bin/antigravity-app`. |
+| `run_once_after_42-remove-herdr-app.tmpl` | `once` / `after` | Remove a instalação do Herdr (`/opt/Herdr`, binários `herdr-app`, `herdr-core` e `hc` em `/usr/local/bin`, ícone SVG e lançador `.desktop`). |
 | `run_once_after_50-install-jetbrains-mono-font.sh.tmpl` | `once` / `after` | Instala JetBrains Mono Nerd Font (`v3.5.1`) em `/usr/share/fonts/jetbrains-mono-nerd-font` e atualiza `fc-cache`. |
 
 ## 3. Dependências
@@ -126,7 +126,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 
 ### Aplicativos Flatpak (`.chezmoidata/packages.toml`)
 
-- **Instalados via Flathub:** `com.anydesk.Anydesk`, `com.bitwarden.desktop`, `com.discordapp.Discord`, `com.github.tchx84.Flatseal`, `com.mattjakeman.ExtensionManager`, `com.ranfdev.DistroShelf`, `com.spotify.Client`, `com.usebruno.Bruno`, `io.dbeaver.DBeaverCommunity`, `io.ente.auth`, `io.gitlab.adhami3310.Impression`, `md.obsidian.Obsidian`, `net.donnybeelo.Convey`, `org.gimp.GIMP`, `org.localsend.localsend_app`, `org.onlyoffice.desktopeditors`, `org.qbittorrent.qBittorrent`, `org.remmina.Remmina`, `org.videolan.VLC`.
+- **Instalados via Flathub:** `com.anydesk.Anydesk`, `com.bilingify.readest`, `com.bitwarden.desktop`, `com.calibre_ebook.calibre`, `com.discordapp.Discord`, `com.github.tchx84.Flatseal`, `com.mattjakeman.ExtensionManager`, `com.ranfdev.DistroShelf`, `com.spotify.Client`, `com.usebruno.Bruno`, `io.dbeaver.DBeaverCommunity`, `io.ente.auth`, `io.gitlab.adhami3310.Impression`, `md.obsidian.Obsidian`, `net.donnybeelo.Convey`, `org.gimp.GIMP`, `org.localsend.localsend_app`, `org.onlyoffice.desktopeditors`, `org.qbittorrent.qBittorrent`, `org.remmina.Remmina`, `org.videolan.VLC`.
 - **Removidos (`flatpak.remove`):** `io.anytype.anytype`, `org.mozilla.thunderbird_esr`.
 
 ### Plugins, Extensões e Repositórios Externos
@@ -136,7 +136,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 - **Repositórios externos (`.chezmoiexternal.toml`):**
   - `https://github.com/p3aga/nvim-config.git` -> `~/.config/nvim`
   - `https://github.com/p3aga/notes.git` -> `~/Obsidian/notes`
-- **Instalados diretamente por scripts:** `AlphabeticalAppGrid@stuarthayhurst` (`v46.0-1`), `papirus-folders`, JetBrains Mono Nerd Font (`v3.5.1`), `antigravity-cli` (`agy`), Antigravity (`2.42.0-6194469217894400`), `herdr-app`/`herdr-core`.
+- **Instalados diretamente por scripts:** `AlphabeticalAppGrid@stuarthayhurst` (`v46.0-1`), `papirus-folders`, JetBrains Mono Nerd Font (`v3.5.1`), `antigravity-cli` (`agy`), Antigravity (`2.42.0-6194469217894400`).
 
 ### Serviços `systemd` (`.chezmoidata/services.toml`)
 

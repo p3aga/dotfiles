@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
+set -euo pipefail
+
+APP_NAME="herdr-app"
+APP_DISPLAY="Herdr"
+DEST="/opt/Herdr"
+ICON_DEST="/usr/share/icons/hicolor/scalable/apps/$APP_NAME.svg"
+DESKTOP="/usr/share/applications/$APP_NAME.desktop"
+BIN_DIR="/usr/local/bin"
+BIN_LINK="$BIN_DIR/$APP_NAME"
+CORE_BIN="$BIN_DIR/herdr-core"
+HC_BIN="$BIN_DIR/hc"
+
+echo "==> Desinstalando $APP_DISPLAY..."
+
+# Remove diretório da aplicação
+if [ -d "$DEST" ]; then
+    echo "==> Removendo arquivos em $DEST..."
+    sudo rm -rf "$DEST"
+else
+    echo "    [Info] Diretório $DEST não encontrado."
+fi
+
+# Remove link simbólico principal
+if [ -L "$BIN_LINK" ] || [ -e "$BIN_LINK" ]; then
+    echo "==> Removendo link simbólico $BIN_LINK..."
+    sudo rm -f "$BIN_LINK"
+fi
+
+# Remove binários auxiliares (herdr-core e hc)
+for bin in "$CORE_BIN" "$HC_BIN"; do
+    if [ -e "$bin" ] || [ -L "$bin" ]; then
+        echo "==> Removendo $bin..."
+        sudo rm -f "$bin"
+    fi
+done
+
+# Remove ícone SVG e atualiza cache
+if [ -f "$ICON_DEST" ]; then
+    echo "==> Removendo ícone em $ICON_DEST..."
+    sudo rm -f "$ICON_DEST"
+    sudo gtk-update-icon-cache -f -t /usr/share/icons/hicolor 2>/dev/null || true
+fi
+
+# Remove lançador do menu e atualiza base de desktop
+if [ -f "$DESKTOP" ]; then
+    echo "==> Removendo lançador em $DESKTOP..."
+    sudo rm -f "$DESKTOP"
+    sudo update-desktop-database /usr/share/applications 2>/dev/null || true
+fi
+
+echo "✔ $APP_DISPLAY desinstalado com sucesso."
+{{ end -}}
