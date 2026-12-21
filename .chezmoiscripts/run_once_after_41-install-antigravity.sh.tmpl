@@ -3,22 +3,15 @@
 {{ if eq .chezmoi.osRelease.id "fedora" -}}
 set -euo pipefail
 
-VERSION="2.37.0-6712985268387840"
+VERSION="2.42.0-6194469217894400"
 APP_NAME="antigravity"
 APP_DISPLAY="Antigravity"
-BINARY="antigravity"
+BINARY="antigravity-app"
 DEST="/opt/Antigravity"
 ICON_DEST="/usr/share/icons/hicolor/512x512/apps/$APP_NAME.png"
 DESKTOP="/usr/share/applications/$APP_NAME.desktop"
-BIN_LINK="/usr/local/bin/$APP_NAME"
+BIN_LINK="/usr/local/bin/$BINARY"
 DOWNLOAD_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/$VERSION/linux-x64/Antigravity.tar.gz"
-
-echo "==> Verificando instalação do $APP_DISPLAY..."
-
-if [ -x "$DEST/$BINARY" ]; then
-    echo "==> $APP_DISPLAY já está instalado em $DEST."
-    exit 0
-fi
 
 # Diretório temporário com limpeza garantida ao sair
 WORKDIR="$(mktemp -d --suffix=-antigravity-install)"

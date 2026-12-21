@@ -92,7 +92,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 | `run_once_after_30-configure-bitwarden-biometrics.sh.tmpl` | `once` / `after` | Instala política Polkit do Bitwarden e ajusta contexto SELinux. |
 | `run_once_after_31-configure-ente-biometrics.sh.tmpl` | `once` / `after` | Instala política Polkit do Ente Auth com verificação SHA-256, suporte a sistemas imutáveis e `restorecon`. |
 | `run_once_after_40-install-antigravity-cli.sh.tmpl` | `once` / `after` | Instala `antigravity-cli` (`agy`) se ainda não estiver presente. |
-| `run_once_after_41-install-antigravity.sh.tmpl` | `once` / `after` | Instala Antigravity IDE (`2.13.0-6362815968182272`) em `/opt/Antigravity`, cria `.desktop`, ícone e symlink em `/usr/local/bin/antigravity`. |
+| `run_once_after_41-install-antigravity.sh.tmpl` | `once` / `after` | Instala Antigravity IDE (`2.42.0-6194469217894400`) em `/opt/Antigravity`, cria `.desktop`, ícone e symlink em `/usr/local/bin/antigravity`. |
 | `run_once_after_42-install-herdr-app.tmpl` | `once` / `after` | Instala Herdr (`herdr-app`, `herdr-core`, `hc`) com validação SHA-256 em `/opt/Herdr` e `/usr/local/bin`. |
 | `run_once_after_50-install-jetbrains-mono-font.sh.tmpl` | `once` / `after` | Instala JetBrains Mono Nerd Font (`v3.5.1`) em `/usr/share/fonts/jetbrains-mono-nerd-font` e atualiza `fc-cache`. |
 
@@ -136,7 +136,7 @@ O `chezmoi` executa `run_once_*` apenas uma vez por máquina (ou quando o hash d
 - **Repositórios externos (`.chezmoiexternal.toml`):**
   - `https://github.com/p3aga/nvim-config.git` -> `~/.config/nvim`
   - `https://github.com/p3aga/notes.git` -> `~/Obsidian/notes`
-- **Instalados diretamente por scripts:** `AlphabeticalAppGrid@stuarthayhurst` (`v46.0-1`), `papirus-folders`, JetBrains Mono Nerd Font (`v3.5.1`), `antigravity-cli` (`agy`), Antigravity (`2.13.0-6362815968182272`), `herdr-app`/`herdr-core`.
+- **Instalados diretamente por scripts:** `AlphabeticalAppGrid@stuarthayhurst` (`v46.0-1`), `papirus-folders`, JetBrains Mono Nerd Font (`v3.5.1`), `antigravity-cli` (`agy`), Antigravity (`2.42.0-6194469217894400`), `herdr-app`/`herdr-core`.
 
 ### Serviços `systemd` (`.chezmoidata/services.toml`)
 
